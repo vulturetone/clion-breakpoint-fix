@@ -1,0 +1,15 @@
+<idea-plugin>
+  <id>io.github.vulturetone.clionbreakpointfix</id>
+  <name>Native Breakpoint Fix</name>
+  <vendor url="https://github.com/vulturetone/clion-breakpoint-fix">vulturetone</vendor>
+  <description><![CDATA[
+    <p>Lets line breakpoints be set again in Odin (.odin), Rust (.rs) and assembly (.s, .S, .asm)
+    files in CLion 2026.3.1, where only the first registered breakpoint file-type provider is
+    consulted (RUST-21819, CPP-53706). Remove it once a CLion update fixes the regression.</p>
+  ]]></description>
+  <depends>com.intellij.modules.platform</depends>
+  <depends>com.intellij.nativeDebug</depends>
+  <extensions defaultExtensionNs="cidr.debugger">
+    <lineBreakpointPlacementFilter implementation="io.github.vulturetone.breakpointfix.BreakpointPlacementFilter"/>
+  </extensions>
+</idea-plugin>
