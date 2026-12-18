@@ -33,14 +33,22 @@ When the providers say no, CLion falls back to the `cidr.debugger.lineBreakpoint
 extension point. CLion registers no filters there, so this plugin's filter is the only one, and it
 allows the file types above.
 
+## Other languages
+
+Any language whose plugin registers a `lineBreakpointFileTypesProvider` has the same problem. To
+cover it, add its file extensions to `EXTENSIONS` in
+`src/main/java/io/github/vulturetone/breakpointfix/BreakpointPlacementFilter.java` and build the
+plugin. Extensions are matched case-sensitively and without the dot (`"zig"`, not `".zig"`).
+
 ## Build
 
 ```
 ./gradlew buildPlugin
 ```
 
-The zip is written to `build/distributions/`. The build compiles against a local CLion 2026.3.1
-(`~/.local/share/JetBrains/Toolbox/apps/clion` by default, or `-PplatformPath=/path/to/clion`).
+The zip is written to `build/distributions/`. The build needs JDK 21 and compiles against a local
+CLion 2026.3 (`~/.local/share/JetBrains/Toolbox/apps/clion` by default, or
+`-PplatformPath=/path/to/clion`).
 
 ## License
 
