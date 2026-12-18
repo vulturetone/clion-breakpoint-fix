@@ -7,6 +7,8 @@ nothing. This plugin lets you set them again until a CLion update fixes the regr
   fixed, but 2026.3.2 still has the bug) and [CPP-53706](https://youtrack.jetbrains.com/issue/CPP-53706)
   (assembly).
 - Covers `.odin`, `.rs`, `.s`, `.S` and `.asm` files.
+- Tested on CLion 2026.3.2 with Odin, Rust and assembly (`.S`): breakpoints can be placed, and
+  debugging stops at them.
 - Works on CLion 2026.3.1 and 2026.3.2 (builds 263.8311 and 263.9005). JetBrains' own workaround is downgrading to 2026.3.0.3,
   which also loses that release's other fixes.
 
