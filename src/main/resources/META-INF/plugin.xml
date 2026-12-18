@@ -4,7 +4,7 @@
   <vendor url="https://github.com/vulturetone/clion-breakpoint-fix">vulturetone</vendor>
   <description><![CDATA[
     <p>Lets line breakpoints be set again in Odin (.odin), Rust (.rs) and assembly (.s, .S, .asm)
-    files in CLion 2026.3.1, where only the first registered breakpoint file-type provider is
+    files in CLion 2026.3.1 and 2026.3.2, where only the first registered breakpoint file-type provider is
     consulted (RUST-21819, CPP-53706). Remove it once a CLion update fixes the regression.</p>
   ]]></description>
   <depends>com.intellij.modules.platform</depends>

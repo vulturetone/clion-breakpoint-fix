@@ -8,7 +8,7 @@ version = "0.1.0"
 
 dependencies {
     intellijPlatform {
-        // Compiled against the installed CLion 2026.3.1, the release with the regression (RUST-21819).
+        // Compiled against the installed CLion; 2026.3.1 and 2026.3.2 have the regression (RUST-21819).
         local(providers.gradleProperty("platformPath").orElse(System.getProperty("user.home") + "/.local/share/JetBrains/Toolbox/apps/clion"))
         bundledPlugin("com.intellij.nativeDebug")
     }

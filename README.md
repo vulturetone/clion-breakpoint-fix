@@ -1,13 +1,13 @@
 # Native Breakpoint Fix
 
-CLion 2026.3.1 refuses line breakpoints in Odin, Rust and assembly files: clicking the gutter does
+CLion 2026.3.1 and 2026.3.2 refuse line breakpoints in Odin, Rust and assembly files: clicking the gutter does
 nothing. This plugin lets you set them again until a CLion update fixes the regression.
 
 - JetBrains issues: [RUST-21819](https://youtrack.jetbrains.com/issue/RUST-21819) (Rust, marked
-  fixed but not yet released) and [CPP-53706](https://youtrack.jetbrains.com/issue/CPP-53706)
+  fixed, but 2026.3.2 still has the bug) and [CPP-53706](https://youtrack.jetbrains.com/issue/CPP-53706)
   (assembly).
 - Covers `.odin`, `.rs`, `.s`, `.S` and `.asm` files.
-- Works on CLion 2026.3.1 (build 263.8311). JetBrains' own workaround is downgrading to 2026.3.0.3,
+- Works on CLion 2026.3.1 and 2026.3.2 (builds 263.8311 and 263.9005). JetBrains' own workaround is downgrading to 2026.3.0.3,
   which also loses that release's other fixes.
 
 ## Install
@@ -25,7 +25,7 @@ only asks it about files that its own check has already rejected.
 file types through the `cidr.debugger.lineBreakpointFileTypesProvider` extension point.
 
 - 2026.2 asked every provider, so any of them could allow a file.
-- 2026.3.1 uses `computeSafeIfAny { it.getFileTypes().contains(file.fileType) }`. That stops at the
+- 2026.3.1 and 2026.3.2 use `computeSafeIfAny { it.getFileTypes().contains(file.fileType) }`. That stops at the
   first non-null answer, and `false` is non-null, so only the first provider is ever asked. CLion's
   own C++ and assembly providers come first, so Rust, Odin and even assembly files are refused.
 
